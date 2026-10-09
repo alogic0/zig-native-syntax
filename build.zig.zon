@@ -2,7 +2,7 @@
     .name = .zig_native_syntax,
     .version = "0.1.0",
     .fingerprint = 0xea643d45b12ed0ac, // Changing this has security and trust implications.
-    .minimum_zig_version = "0.17.0-dev.1756+613c03321",
+    .minimum_zig_version = "0.17.0",
     .dependencies = .{
         .scripty = .{
             .url = "git+https://github.com/alogic0/scripty#4e765e82a1b4c1a15204c61ac40aca0eae1c3737",
