@@ -7,8 +7,13 @@ and follow the package [versioning policy](docs/versioning.md).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-03
+
 ### Changed
 
+- Consumers now need Zig 0.17.1. The Ziggy adapter handles version 0.3.0's
+  string, integer and invalid-control tokens. The markup adapters use
+  SuperHTML 0.7.1 and the Scripty fork built with Zig 0.17.1.
 - Aligned the Markdown backend with `zig-markdown-parser` 0.2.0 so consumers
   can use one parser package identity throughout their dependency graph.
 

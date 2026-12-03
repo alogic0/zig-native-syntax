@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-zig_version="0.17.0"
+zig_version="0.17.1"
 zig_exe="${ZIG_EXE:-${HOME}/.zig/${zig_version}/files/zig}"
 
 if [ ! -x "${zig_exe}" ]; then

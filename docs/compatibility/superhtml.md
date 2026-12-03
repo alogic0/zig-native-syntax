@@ -6,8 +6,8 @@ The HTML, XML, CSS, and composed SuperHTML adapters use the independently consum
 `alogic0/superhtml`. They do not use the copy vendored in Zine. The fork retains
 `kristoff-it/superhtml` as its upstream project and carries a small syntax-consumer API layer.
 
-The pinned compatibility revision is `398343534f5a3c57e2a82792a3282234526774d5`, whose package
-version is `0.7.0` and whose declared minimum Zig version is compatible with this project's pinned
+The pinned compatibility revision is `cc95af46fcde3f2bc3057c581c82a504a68e9db7`, whose package
+version is `0.7.1` and whose declared minimum Zig version is compatible with this project's pinned
 compiler.
 
 The fork publishes dependency-free syntax modules for this integration:

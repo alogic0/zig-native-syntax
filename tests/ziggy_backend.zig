@@ -71,6 +71,20 @@ test "Ziggy tokenizer classifications retain source ranges" {
     try expectCapture(source, sink.captures(), "false", .boolean);
 }
 
+test "Ziggy integer bases, string variants and invalid controls retain their scopes" {
+    const source = "[0b101, 0o71, 0x2a, 42, \"plain\", \"a\\nb\", \x01]";
+    var sink: syntax.CaptureSink = .init(std.testing.allocator, source.len);
+    defer sink.deinit();
+    try ziggy_backend.backend.highlight(source, &sink);
+
+    for ([_][]const u8{ "0b101", "0o71", "0x2a", "42" }) |number| {
+        try expectCapture(source, sink.captures(), number, .number);
+    }
+    try expectCapture(source, sink.captures(), "\"plain\"", .string);
+    try expectCapture(source, sink.captures(), "\"a\\nb\"", .string);
+    try expectCapture(source, sink.captures(), "\x01", .invalid);
+}
+
 fn expectCapture(
     source: []const u8,
     captures: []const syntax.Capture,

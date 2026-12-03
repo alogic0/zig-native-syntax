@@ -38,7 +38,7 @@ fn classifyToken(
 
     switch (token.tag) {
         .eof => {},
-        .invalid => if (!valid_utf8 or
+        .invalid, .invalid_control => if (!valid_utf8 or
             (isUtf8Boundary(source, start) and isUtf8Boundary(source, end)))
         {
             try sink.add(start, end, .invalid);
@@ -52,8 +52,8 @@ fn classifyToken(
             if (end > start + 1) try sink.add(start, end - 1, .constructor);
             try sink.add(end - 1, end, .punctuation);
         },
-        .bytes, .bytes_line => try sink.add(start, end, .string),
-        .integer, .float, .nan, .pos_inf, .neg_inf => try sink.add(start, end, .number),
+        .bytes_no_escapes, .bytes_escapes_or_invalid, .bytes_line, .bytes_line_invalid => try sink.add(start, end, .string),
+        .integer_bin, .integer_oct, .integer_hex, .integer_dec, .float, .nan, .pos_inf, .neg_inf => try sink.add(start, end, .number),
         .null => try sink.add(start, end, .constant),
         .true, .false => try sink.add(start, end, .boolean),
         .comment_line => try sink.add(start, end, .comment),
