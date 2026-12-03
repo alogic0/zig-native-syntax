@@ -1,9 +1,9 @@
 const std = @import("std");
-const html = @import("superhtml_html");
-const css = @import("superhtml_css");
-const template_syntax = @import("superhtml_template");
+const html = @import("html-tokenizer");
+const css = @import("css-tokenizer");
+const template_syntax = @import("template-syntax");
 
-test "SuperHTML exposes independently consumable syntax modules" {
+test "standalone HTML, CSS and template modules expose the highlighting API" {
     var html_tokenizer: html.Tokenizer = .{
         .language = .html,
         .return_attrs = true,

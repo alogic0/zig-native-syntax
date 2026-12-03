@@ -1,6 +1,6 @@
 const std = @import("std");
 const core = @import("native_syntax");
-const css = @import("superhtml_css");
+const css = @import("css-tokenizer");
 
 pub const backend: core.Backend = .init(.{
     .canonical_name = "css",

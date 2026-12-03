@@ -2,25 +2,16 @@
 
 ## Dependency Boundary
 
-The HTML, XML, CSS, and composed SuperHTML adapters use the independently consumable fork at
-`alogic0/superhtml`. They do not use the copy vendored in Zine. The fork retains
-`kristoff-it/superhtml` as its upstream project and carries a small syntax-consumer API layer.
-
-The pinned compatibility revision is `cc95af46fcde3f2bc3057c581c82a504a68e9db7`, whose package
-version is `0.7.1` and whose declared minimum Zig version is compatible with this project's pinned
-compiler.
-
-The fork publishes dependency-free syntax modules for this integration:
+The HTML, XML, CSS and SuperHTML template adapters use three modules from
+`alogic0/zig-html-tokenizer`, pinned in `build.zig.zon`.
 
 - `html-tokenizer` for HTML, XML, and SuperHTML markup tokenization;
 - `css-tokenizer` for CSS tokenization, including opt-in comment tokens;
 - `template-syntax` for SuperHTML directive and embedded-expression discovery.
 
-The dependency is configured with `tokenizers_only = true`, so loading these modules does not
-configure the SuperHTML CLI, LSP, VM, semantic AST, Scripty, Tracy, or generated language registry.
-Its source is fetched with the package so clean consumers can discover public modules on their first
-build. The four adapters are enabled by default; the dependency is omitted only when all of
-`backend-html`, `backend-xml`, `backend-css`, and `backend-superhtml` resolve to false.
+The tokenizer package has no dependencies. Enabling any of `backend-html`,
+`backend-xml`, `backend-css` or `backend-superhtml` configures it once.
+The SuperHTML adapter also uses the separate Scripty package for embedded expressions.
 
 ## Upgrade Contract
 
@@ -34,7 +25,7 @@ Before updating the pin, verify that:
 - `template-syntax` still reports directive names and embedded expression spans;
 - the package's declared Zig version remains compatible with this project.
 
-`tests/superhtml_api.zig` is the compile-and-run probe for this boundary. Adapter corpus tests own
+`tests/tokenizer_api.zig` is the compile-and-run probe for this boundary. Adapter corpus tests own
 the behavioral compatibility requirements added by later phases.
 
 ## HTML And XML Adapter Boundary
@@ -49,7 +40,7 @@ left unclassified until a composed backend owns their nested-language policy. Ma
 highlighted as far as the tokenizer reports reliable ranges; remaining bytes are preserved and
 escaped by the shared renderer.
 
-SuperHTML's XML tokenizer reports processing instructions through its bogus-comment token path. The
+The XML tokenizer reports processing instructions through its bogus-comment token path. The
 adapter recognizes the tokenizer-provided `<?...?>` range and maps it to `special`; it does not
 attempt to interpret the instruction body.
 
@@ -63,10 +54,8 @@ A bounded declaration lookahead distinguishes property names from selectors and 
 quotes, parentheses, and square brackets and declines to call a name a property when the construct
 reaches an opening rule brace first. This is highlighting context, not CSS validation.
 
-The upstream CSS AST is intentionally not used because its current parser contains `TODO` panic
-paths for valid but unsupported constructs, including attribute selectors. Malformed snippets must
-remain data rather than terminate highlighting. Invalid tokenizer spans are therefore ignored while
-the shared renderer preserves their original bytes.
+The CSS adapter uses only tokenizer-reported spans. It ignores invalid spans so the shared
+renderer can preserve the original bytes of malformed snippets.
 
 ## Composed SuperHTML Adapter
 

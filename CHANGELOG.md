@@ -7,6 +7,14 @@ and follow the package [versioning policy](docs/versioning.md).
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-03
+
+### Changed
+
+- Source the HTML, XML, CSS and SuperHTML template tokenizers from the
+  dependency-free `alogic0/zig-html-tokenizer` package. The existing backend
+  options and highlighting APIs remain available.
+
 ## [0.2.0] - 2026-12-03
 
 ### Changed

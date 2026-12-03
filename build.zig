@@ -78,14 +78,13 @@ pub fn build(b: *std.Build) void {
         })
     else
         null;
-    const superhtml_dependency = if (enable_html_backend or
+    const tokenizer_dependency = if (enable_html_backend or
         enable_xml_backend or
         enable_css_backend or
         enable_superhtml_backend)
-        b.dependency("superhtml", .{
+        b.dependency("html_tokenizer", .{
             .target = target,
             .optimize = optimize,
-            .tokenizers_only = true,
         })
     else
         null;
@@ -111,7 +110,7 @@ pub fn build(b: *std.Build) void {
             .optimize = optimize,
             .imports = &.{
                 .{ .name = "native_syntax", .module = native_syntax },
-                .{ .name = "superhtml_html", .module = superhtml_dependency.?.module("html-tokenizer") },
+                .{ .name = "html-tokenizer", .module = tokenizer_dependency.?.module("html-tokenizer") },
             },
         })
     else
@@ -706,16 +705,16 @@ pub fn build(b: *std.Build) void {
     });
     const run_core_only_tests = b.addRunArtifact(core_only_tests);
 
-    const run_superhtml_api_tests: ?*std.Build.Step.Run = if (superhtml_dependency) |dependency| enabled: {
+    const run_tokenizer_api_tests: ?*std.Build.Step.Run = if (tokenizer_dependency) |dependency| enabled: {
         const api_tests = b.addTest(.{
             .root_module = b.createModule(.{
-                .root_source_file = b.path("tests/superhtml_api.zig"),
+                .root_source_file = b.path("tests/tokenizer_api.zig"),
                 .target = target,
                 .optimize = optimize,
                 .imports = &.{
-                    .{ .name = "superhtml_html", .module = dependency.module("html-tokenizer") },
-                    .{ .name = "superhtml_css", .module = dependency.module("css-tokenizer") },
-                    .{ .name = "superhtml_template", .module = dependency.module("template-syntax") },
+                    .{ .name = "html-tokenizer", .module = dependency.module("html-tokenizer") },
+                    .{ .name = "css-tokenizer", .module = dependency.module("css-tokenizer") },
+                    .{ .name = "template-syntax", .module = dependency.module("template-syntax") },
                 },
             }),
         });
@@ -934,14 +933,14 @@ pub fn build(b: *std.Build) void {
     } else null;
 
     const css_backend_runs: ?OptionalBackendRuns = if (enable_css_backend) enabled: {
-        const dependency = superhtml_dependency.?;
+        const dependency = tokenizer_dependency.?;
         const css_backend = b.addModule("native_syntax_css", .{
             .root_source_file = b.path("src/optional/css.zig"),
             .target = target,
             .optimize = optimize,
             .imports = &.{
                 .{ .name = "native_syntax", .module = native_syntax },
-                .{ .name = "superhtml_css", .module = dependency.module("css-tokenizer") },
+                .{ .name = "css-tokenizer", .module = dependency.module("css-tokenizer") },
             },
         });
         const css_backend_tests = b.addTest(.{
@@ -972,7 +971,7 @@ pub fn build(b: *std.Build) void {
     } else null;
 
     const superhtml_backend_runs: ?OptionalBackendRuns = if (enable_superhtml_backend) enabled: {
-        const dependency = superhtml_dependency.?;
+        const dependency = tokenizer_dependency.?;
         const superhtml_backend = b.addModule("native_syntax_superhtml", .{
             .root_source_file = b.path("src/optional/superhtml.zig"),
             .target = target,
@@ -981,8 +980,8 @@ pub fn build(b: *std.Build) void {
                 .{ .name = "native_syntax", .module = native_syntax },
                 .{ .name = "native_syntax_scripty", .module = scripty_backend_module.? },
                 .{ .name = "native_syntax_html_markup", .module = html_markup_module.? },
-                .{ .name = "superhtml_html", .module = dependency.module("html-tokenizer") },
-                .{ .name = "superhtml_template", .module = dependency.module("template-syntax") },
+                .{ .name = "html-tokenizer", .module = dependency.module("html-tokenizer") },
+                .{ .name = "template-syntax", .module = dependency.module("template-syntax") },
             },
         });
         const superhtml_backend_tests = b.addTest(.{
@@ -1177,7 +1176,7 @@ pub fn build(b: *std.Build) void {
     optional_test_step.dependOn(&run_configured_registry_tests.step);
     optional_test_step.dependOn(&run_registry_fuzz_tests.step);
     if (support_matrix_check) |check| optional_test_step.dependOn(&check.step);
-    if (run_superhtml_api_tests) |run| optional_test_step.dependOn(&run.step);
+    if (run_tokenizer_api_tests) |run| optional_test_step.dependOn(&run.step);
     if (run_dummy_backend_tests) |run| optional_test_step.dependOn(&run.step);
     if (ziggy_backend_runs) |runs| {
         optional_test_step.dependOn(&runs.backend_test_run.step);

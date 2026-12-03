@@ -1,6 +1,6 @@
 const std = @import("std");
 const core = @import("native_syntax");
-const html = @import("superhtml_html");
+const html = @import("html-tokenizer");
 
 pub fn highlight(
     source: []const u8,

@@ -64,8 +64,8 @@ compatibility-sensitive and pre-1.0 while release hardening is completed.
   tokenizer and AST adapter's classifications and recovery boundary.
 - [Scripty highlighting compatibility](docs/compatibility/scripty.md) records the parser-backed
   adapter, bounded recovery scanner, and proposed upstream tokenizer export.
-- [SuperHTML syntax API compatibility](docs/compatibility/superhtml.md) records the upstream
-  dependency boundary and the HTML, XML, and CSS adapter behavior.
+- [SuperHTML syntax API compatibility](docs/compatibility/superhtml.md) describes how the HTML, XML, CSS and
+  SuperHTML template adapters use `zig-html-tokenizer`.
 - [Markdown highlighting compatibility](docs/compatibility/markdown.md) records the standalone
   parser boundary, classifications, and deferred composition behavior.
 - [Language demand and fallback policy](docs/compatibility/language-demand.md) records the audited
