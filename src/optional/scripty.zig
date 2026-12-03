@@ -1,6 +1,6 @@
 const std = @import("std");
 const core = @import("native_syntax");
-const scripty = @import("scripty");
+const Parser = @import("scripty_parser");
 
 pub const backend: core.Backend = .init(.{
     .canonical_name = "scripty",
@@ -14,7 +14,7 @@ fn highlight(source: []const u8, sink: *core.CaptureSink) core.HighlightError!vo
 
     if (source.len > std.math.maxInt(u32)) return;
 
-    var parser: scripty.Parser = .{};
+    var parser: Parser = .{};
     while (parser.next(source)) |node| {
         if (node.tag.isError()) {
             try sink.add(node.loc.start, node.loc.end, .invalid);

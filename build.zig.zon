@@ -1,13 +1,9 @@
 .{
     .name = .zig_native_syntax,
-    .version = "0.2.2",
+    .version = "0.2.3",
     .fingerprint = 0xea643d45b12ed0ac, // Changing this has security and trust implications.
     .minimum_zig_version = "0.17.1",
     .dependencies = .{
-        .scripty = .{
-            .url = "git+https://github.com/alogic0/scripty#5f273ee23618161ed4f52b38be1101841e03354e",
-            .hash = "scripty-0.1.0-LKK5O8wXAQB4zC9eQZ4vvBmO7psWjavWGitN9hvA3yle",
-        },
         .html_tokenizer = .{
             .url = "git+https://github.com/alogic0/zig-html-tokenizer.git#fcc8e61f0e5142acb0da17f60657ecca3d4b5c1c",
             .hash = "zig_html_tokenizer-0.2.0-e-neHtJ2CQBqVyn8GJCLXzJd60kHM8q4oeUQ7ve2YNyd",

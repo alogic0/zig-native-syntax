@@ -83,9 +83,9 @@ The Ziggy document and schema backends share the private parser module in `src/p
 Each backend can be selected independently using `backend-ziggy` or `backend-ziggy-schema`.
 Disabling both omits the parser module from the build.
 
-The independently pinned Scripty package is likewise controlled by `backend-scripty`. Composed
-SuperHTML also consumes Scripty internally, so excluding the standalone Scripty backend does not
-remove the dependency while `backend-superhtml` remains enabled.
+The Scripty and SuperHTML highlighters share the private parser in `src/parsers/scripty`.
+Enabling either backend builds it. The `backend-scripty` option controls standalone
+Scripty registration independently of highlighting expressions in SuperHTML.
 
 Markdown follows the same boundary. `-Dbackend-markdown=false` excludes the independently pinned
 `zig-markdown-parser` package, backend module, and configured-registry entry. The core module and

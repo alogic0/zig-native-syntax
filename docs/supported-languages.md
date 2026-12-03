@@ -83,12 +83,12 @@ default but can be selected with the build options shown below.
 | Ruby | `ruby` | `rb` | parser-backed | verified structural | core | [ruby](compatibility/ruby.md) |
 | Rust | `rust` | `rs` | parser-backed | verified structural | core | [rust](compatibility/rust.md) |
 | Scheme | `scheme` | — | parser-backed | verified structural | core | [scheme](compatibility/scheme.md) |
-| Scripty | `scripty` | — | parser-backed | verified structural | optional: `backend-scripty` (`scripty`) | [scripty](compatibility/scripty.md) |
+| Scripty | `scripty` | — | parser-backed | verified structural | optional: `backend-scripty` (bundled) | [scripty](compatibility/scripty.md) |
 | Shell session | `shell-session` | `console`, `sh-session`, `bash-session` | composed | verified structural | core | [shell-session](compatibility/shell-session.md) |
 | SQL | `sql` | — | lexical | verified lexical | core | [sql](compatibility/sql.md) |
 | SSH config | `ssh-config` | `sshconfig` | lexical | verified lexical | core | [ssh-config](compatibility/ssh-config.md) |
 | Starlark | `starlark` | `bazel`, `bzl` | parser-backed | verified structural | core | [starlark](compatibility/starlark.md) |
-| SuperHTML | `superhtml` | — | composed | verified structural | optional: `backend-superhtml` (`superhtml`, `scripty`) | [superhtml](compatibility/superhtml.md) |
+| SuperHTML | `superhtml` | — | composed | verified structural | optional: `backend-superhtml` (`zig-html-tokenizer`, bundled Scripty parser) | [superhtml](compatibility/superhtml.md) |
 | Swift | `swift` | — | parser-backed | verified structural | core | [swift](compatibility/swift.md) |
 | SystemVerilog | `systemverilog` | — | parser-backed | verified structural | core | [systemverilog](compatibility/systemverilog.md) |
 | TableGen | `tablegen` | `td` | parser-backed | verified structural | core | [tablegen](compatibility/tablegen.md) |

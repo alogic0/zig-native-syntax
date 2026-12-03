@@ -7,6 +7,13 @@ and follow the package [versioning policy](docs/versioning.md).
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-03
+
+### Changed
+
+- Bundle the parser and tokenizer used by Scripty and SuperHTML highlighting.
+  Both backends now build without fetching Scripty or its Tracy profiler.
+
 ## [0.2.2] - 2026-12-03
 
 ### Changed

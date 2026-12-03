@@ -348,9 +348,9 @@ override that aggregate value, so a core-only configuration can add just Ziggy w
 `.@"backend-ziggy" = true`, while a default configuration can exclude it with
 `.@"backend-ziggy" = false`.
 
-Scripty is imported from the
-`native_syntax_scripty` module. It combines public parser context with bounded lexical recovery; see
-the [Scripty compatibility note](compatibility/scripty.md) for the tokenizer API boundary.
+The `native_syntax_scripty` module combines the bundled parser's path and call locations with
+a scanner that continues highlighting after syntax errors. SuperHTML uses the same highlighter
+for embedded expressions. [Scripty compatibility](compatibility/scripty.md)
 
 Markdown is imported from the
 `native_syntax_markdown` module. It maps the standalone Markdown parser's immutable nodes and source

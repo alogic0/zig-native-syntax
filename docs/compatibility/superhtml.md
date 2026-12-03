@@ -11,7 +11,7 @@ The HTML, XML, CSS and SuperHTML template adapters use three modules from
 
 The tokenizer package has no dependencies. Enabling any of `backend-html`,
 `backend-xml`, `backend-css` or `backend-superhtml` configures it once.
-The SuperHTML adapter also uses the separate Scripty package for embedded expressions.
+The SuperHTML adapter also uses the bundled Scripty parser for embedded expressions.
 
 ## Upgrade Contract
 

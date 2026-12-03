@@ -36,7 +36,7 @@ pub fn build(b: *std.Build) void {
     const enable_scripty_backend = b.option(
         bool,
         "backend-scripty",
-        "Enable the external Scripty backend",
+        "Enable the Scripty backend",
     ) orelse enable_external_backends;
     const enable_html_backend = b.option(
         bool,
@@ -73,11 +73,11 @@ pub fn build(b: *std.Build) void {
         })
     else
         null;
-    const scripty_dependency = if (enable_scripty_backend or enable_superhtml_backend)
-        b.dependency("scripty", .{
+    const scripty_parser = if (enable_scripty_backend or enable_superhtml_backend)
+        b.createModule(.{
+            .root_source_file = b.path("src/parsers/scripty/Parser.zig"),
             .target = target,
             .optimize = optimize,
-            .tracy = false,
         })
     else
         null;
@@ -118,14 +118,14 @@ pub fn build(b: *std.Build) void {
         })
     else
         null;
-    const scripty_backend_module = if (scripty_dependency) |dependency|
+    const scripty_backend_module = if (scripty_parser) |parser|
         b.addModule("native_syntax_scripty", .{
             .root_source_file = b.path("src/optional/scripty.zig"),
             .target = target,
             .optimize = optimize,
             .imports = &.{
                 .{ .name = "native_syntax", .module = native_syntax },
-                .{ .name = "scripty", .module = dependency.module("scripty") },
+                .{ .name = "scripty_parser", .module = parser },
             },
         })
     else
@@ -1188,6 +1188,10 @@ pub fn build(b: *std.Build) void {
     if (ziggy_schema_backend_runs) |runs| {
         optional_test_step.dependOn(&runs.backend_test_run.step);
         optional_test_step.dependOn(&runs.preview_test_run.step);
+    }
+    if (scripty_parser) |parser| {
+        const parser_tests = b.addTest(.{ .root_module = parser });
+        optional_test_step.dependOn(&b.addRunArtifact(parser_tests).step);
     }
     if (scripty_backend_runs) |runs| {
         optional_test_step.dependOn(&runs.backend_test_run.step);

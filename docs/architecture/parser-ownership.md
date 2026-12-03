@@ -73,10 +73,10 @@ The first expected adapters are:
 | --- | --- | --- |
 | Zig | `std.zig.Tokenizer` and `std.zig.Ast` | Map Zig tokens and selected AST context to scopes |
 | HTML and XML | SuperHTML tokenizer and AST | Classify tags, attributes, values, comments, and text |
-| SuperHTML | SuperHTML plus Scripty syntax APIs | Coordinate nested markup and expression spans |
+| SuperHTML | `zig-html-tokenizer` and bundled Scripty parser | Coordinate nested markup and expression spans |
 | CSS | SuperHTML CSS tokenizer and AST | Classify lexical tokens and useful structural roles |
 | Ziggy and Ziggy Schema | Bundled Ziggy document and schema tokenizers and recovering schema parser | Map token kinds and schema nodes while preserving source |
-| Scripty | Scripty tokenizer or parser | Classify paths, calls, literals, and punctuation |
+| Scripty | Bundled Scripty parser and tokenizer | Classify paths, calls, literals, and punctuation |
 
 An adapter may depend only on a stable, independently consumable syntax package. It must not
 introduce a dependency from this library back to one of its consumers.
