@@ -1,6 +1,6 @@
 .{
     .name = .zig_native_syntax,
-    .version = "0.2.1",
+    .version = "0.2.2",
     .fingerprint = 0xea643d45b12ed0ac, // Changing this has security and trust implications.
     .minimum_zig_version = "0.17.1",
     .dependencies = .{
@@ -11,10 +11,6 @@
         .html_tokenizer = .{
             .url = "git+https://github.com/alogic0/zig-html-tokenizer.git#fcc8e61f0e5142acb0da17f60657ecca3d4b5c1c",
             .hash = "zig_html_tokenizer-0.2.0-e-neHtJ2CQBqVyn8GJCLXzJd60kHM8q4oeUQ7ve2YNyd",
-        },
-        .ziggy = .{
-            .url = "git+https://github.com/kristoff-it/ziggy#7fc62a537ba3e3a84287025b5b794e0cfaadef2f",
-            .hash = "ziggy-0.3.0-kTg8v_OsCAAdLrIXVYVI-z4bNEm5bBy_m13uu4Uy_2mb",
         },
         .markdown_parser = .{
             .url = "git+https://github.com/alogic0/zig-markdown-parser#e23a17c0491424be216089086b80475049b5aed0",

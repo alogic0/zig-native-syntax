@@ -1,6 +1,6 @@
 # Ziggy Highlighting Compatibility
 
-The external `native_syntax_ziggy` module adapts the tokenizer from the pinned Ziggy package. It is
+The optional `native_syntax_ziggy` module uses the bundled Ziggy document tokenizer. It is
 enabled by default and can be excluded with `-Dbackend-ziggy=false`. A core-only build can select it
 with `-Dexternal-backends=false -Dbackend-ziggy=true`.
 
@@ -12,5 +12,5 @@ syntax highlighting.
 
 The tokenizer requires sentinel-terminated input, so the adapter temporarily copies borrowed source
 using the capture sink's allocator. Captures still refer to ranges in the caller's original bytes.
-Unsupported valid Unicode scalars emitted byte-by-byte as invalid by the external tokenizer remain
+Unsupported valid Unicode scalars emitted byte-by-byte as invalid by the tokenizer remain
 unclassified so captures stay on UTF-8 boundaries. Invalid UTF-8 input retains byte captures.

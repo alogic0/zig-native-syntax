@@ -3,8 +3,8 @@
 ## Decision
 
 `native_syntax` remains the dependency-free core module. It contains the shared classifications,
-capture model, renderer, and backends implemented only with Zig's standard library. A backend that
-uses an external parser is exposed as a separate module such as `native_syntax_ziggy`.
+capture model, renderer, and backends implemented only with Zig's standard library. An optional backend is
+exposed as a separate module such as `native_syntax_ziggy`.
 
 External backends are enabled by default. `external-backends=false` disables the complete external
 set, while each backend has a matching option such as `backend-ziggy` that can explicitly override
@@ -79,9 +79,9 @@ Conversely, `.@"backend-ziggy" = false` excludes Ziggy from the default set. Req
 whose resolved option is disabled is a build-configuration error; it fails at build time rather than
 silently selecting a fallback parser.
 
-The Ziggy document and schema backends share one pinned package. Either can be excluded independently
-with `-Dbackend-ziggy=false` or `-Dbackend-ziggy-schema=false`; enabling both configures the same Ziggy
-package once.
+The Ziggy document and schema backends share the private parser module in `src/parsers/ziggy`.
+Each backend can be selected independently using `backend-ziggy` or `backend-ziggy-schema`.
+Disabling both omits the parser module from the build.
 
 The independently pinned Scripty package is likewise controlled by `backend-scripty`. Composed
 SuperHTML also consumes Scripty internally, so excluding the standalone Scripty backend does not

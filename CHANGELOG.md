@@ -7,6 +7,14 @@ and follow the package [versioning policy](docs/versioning.md).
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-03
+
+### Changed
+
+- Bundle the Ziggy 0.3.0 document and schema tokenizers and recovering schema
+  parser. Both highlighting backends keep their existing APIs and build options.
+  Consumers no longer fetch the Ziggy package or its tool dependencies.
+
 ## [0.2.1] - 2026-12-03
 
 ### Changed

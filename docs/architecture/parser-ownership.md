@@ -75,7 +75,7 @@ The first expected adapters are:
 | HTML and XML | SuperHTML tokenizer and AST | Classify tags, attributes, values, comments, and text |
 | SuperHTML | SuperHTML plus Scripty syntax APIs | Coordinate nested markup and expression spans |
 | CSS | SuperHTML CSS tokenizer and AST | Classify lexical tokens and useful structural roles |
-| Ziggy and Ziggy Schema | Ziggy tokenizers and ASTs | Map native token kinds while preserving source |
+| Ziggy and Ziggy Schema | Bundled Ziggy document and schema tokenizers and recovering schema parser | Map token kinds and schema nodes while preserving source |
 | Scripty | Scripty tokenizer or parser | Classify paths, calls, literals, and punctuation |
 
 An adapter may depend only on a stable, independently consumable syntax package. It must not

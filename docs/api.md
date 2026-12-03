@@ -320,8 +320,8 @@ overlap lexical scopes intentionally and are normalized by the shared HTML rende
 
 ## External Parser Backends
 
-The Ziggy document and Ziggy Schema adapters are separate modules backed by the same pinned
-Ziggy package. External backends are available by default. Consumers that need lookup by language
+The Ziggy document and Ziggy Schema adapters share the tokenizers and schema parser bundled
+in `src/parsers/ziggy`. External backends are available by default. Consumers that need lookup by language
 name import the configured registry rather than enumerating backend modules:
 
 ```zig

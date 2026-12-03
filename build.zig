@@ -11,7 +11,7 @@ pub fn build(b: *std.Build) void {
     const enable_external_backends = b.option(
         bool,
         "external-backends",
-        "Enable all external syntax backends unless individually overridden",
+        "Enable all optional syntax backends unless individually overridden",
     ) orelse true;
     const size_analysis_exclusions = b.option(
         []const u8,
@@ -26,12 +26,12 @@ pub fn build(b: *std.Build) void {
     const enable_ziggy_backend = b.option(
         bool,
         "backend-ziggy",
-        "Enable the external Ziggy document backend",
+        "Enable the Ziggy document backend",
     ) orelse enable_external_backends;
     const enable_ziggy_schema_backend = b.option(
         bool,
         "backend-ziggy-schema",
-        "Enable the external Ziggy Schema backend",
+        "Enable the Ziggy Schema backend",
     ) orelse enable_external_backends;
     const enable_scripty_backend = b.option(
         bool,
@@ -63,8 +63,11 @@ pub fn build(b: *std.Build) void {
         "backend-markdown",
         "Enable the external Markdown backend",
     ) orelse enable_external_backends;
-    const ziggy_dependency = if (enable_ziggy_backend or enable_ziggy_schema_backend)
-        b.dependency("ziggy", .{
+    const ziggy_parser = if (enable_ziggy_backend or enable_ziggy_schema_backend)
+        b.createModule(.{
+            .root_source_file = b.path("src/parsers/ziggy/root.zig"),
+            // Preserve upstream's Wasm metadata in consumers with size baselines.
+            .strip = false,
             .target = target,
             .optimize = optimize,
         })
@@ -752,15 +755,13 @@ pub fn build(b: *std.Build) void {
     } else null;
 
     const ziggy_backend_runs: ?OptionalBackendRuns = if (enable_ziggy_backend) enabled: {
-        const dependency = ziggy_dependency.?;
-
         const ziggy_backend = b.addModule("native_syntax_ziggy", .{
             .root_source_file = b.path("src/optional/ziggy.zig"),
             .target = target,
             .optimize = optimize,
             .imports = &.{
                 .{ .name = "native_syntax", .module = native_syntax },
-                .{ .name = "ziggy", .module = dependency.module("ziggy") },
+                .{ .name = "ziggy", .module = ziggy_parser.? },
             },
         });
         const ziggy_backend_tests = b.addTest(.{
@@ -791,15 +792,13 @@ pub fn build(b: *std.Build) void {
     } else null;
 
     const ziggy_schema_backend_runs: ?OptionalBackendRuns = if (enable_ziggy_schema_backend) enabled: {
-        const dependency = ziggy_dependency.?;
-
         const ziggy_schema_backend = b.addModule("native_syntax_ziggy_schema", .{
             .root_source_file = b.path("src/optional/ziggy_schema.zig"),
             .target = target,
             .optimize = optimize,
             .imports = &.{
                 .{ .name = "native_syntax", .module = native_syntax },
-                .{ .name = "ziggy", .module = dependency.module("ziggy") },
+                .{ .name = "ziggy", .module = ziggy_parser.? },
             },
         });
         const ziggy_schema_backend_tests = b.addTest(.{
@@ -1178,6 +1177,10 @@ pub fn build(b: *std.Build) void {
     if (support_matrix_check) |check| optional_test_step.dependOn(&check.step);
     if (run_tokenizer_api_tests) |run| optional_test_step.dependOn(&run.step);
     if (run_dummy_backend_tests) |run| optional_test_step.dependOn(&run.step);
+    if (ziggy_parser) |parser| {
+        const parser_tests = b.addTest(.{ .root_module = parser });
+        optional_test_step.dependOn(&b.addRunArtifact(parser_tests).step);
+    }
     if (ziggy_backend_runs) |runs| {
         optional_test_step.dependOn(&runs.backend_test_run.step);
         optional_test_step.dependOn(&runs.preview_test_run.step);

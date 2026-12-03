@@ -102,8 +102,8 @@ default but can be selected with the build options shown below.
 | XML | `xml` | `csproj`, `props` | lexical | verified lexical | optional: `backend-xml` (`superhtml`) | [SuperHTML adapters](compatibility/superhtml.md) |
 | YAML | `yaml` | `yml` | lexical | verified lexical | core | [yaml](compatibility/yaml.md) |
 | Zig | `zig` | — | parser-backed | verified structural | core | [zig](compatibility/zig.md) |
-| Ziggy | `ziggy` | — | parser-backed | verified lexical | optional: `backend-ziggy` (`ziggy`) | [ziggy](compatibility/ziggy.md) |
-| Ziggy Schema | `ziggy-schema` | — | parser-backed | verified structural | optional: `backend-ziggy-schema` (`ziggy`) | [ziggy-schema](compatibility/ziggy-schema.md) |
+| Ziggy | `ziggy` | — | parser-backed | verified lexical | optional: `backend-ziggy` (bundled) | [ziggy](compatibility/ziggy.md) |
+| Ziggy Schema | `ziggy-schema` | — | parser-backed | verified structural | optional: `backend-ziggy-schema` (bundled) | [ziggy-schema](compatibility/ziggy-schema.md) |
 
 ## Availability
 

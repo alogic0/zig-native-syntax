@@ -149,8 +149,8 @@ fn qualityName(level: syntax.SupportLevel) []const u8 {
 }
 
 fn availabilityName(name: []const u8) []const u8 {
-    if (std.mem.eql(u8, name, "ziggy")) return "optional: `backend-ziggy` (`ziggy`)";
-    if (std.mem.eql(u8, name, "ziggy-schema")) return "optional: `backend-ziggy-schema` (`ziggy`)";
+    if (std.mem.eql(u8, name, "ziggy")) return "optional: `backend-ziggy` (bundled)";
+    if (std.mem.eql(u8, name, "ziggy-schema")) return "optional: `backend-ziggy-schema` (bundled)";
     if (std.mem.eql(u8, name, "scripty")) return "optional: `backend-scripty` (`scripty`)";
     if (std.mem.eql(u8, name, "html")) return "optional: `backend-html` (`superhtml`)";
     if (std.mem.eql(u8, name, "xml")) return "optional: `backend-xml` (`superhtml`)";
